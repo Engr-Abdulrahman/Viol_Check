@@ -223,32 +223,10 @@
         color: #334155;
     }
 
-    /* قسم تحليل الذكاء الاصطناعي */
+    /* قسم نتائج التحليل — أسفل الصورة مباشرة */
     .ai-section {
         padding: 14px 16px 16px;
         background: #0b0f1a;
-    }
-    .ai-header {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 13px;
-        font-weight: 800;
-        color: #a78bfa;
-        margin-bottom: 12px;
-        padding-bottom: 8px;
-        border-bottom: 1px dashed rgba(139, 92, 246, 0.3);
-    }
-    .ai-header i { font-size: 14px; }
-    .ai-header .ai-tag {
-        margin-right: auto;
-        font-size: 10px;
-        font-weight: 800;
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: rgba(139, 92, 246, 0.15);
-        color: #c4b5fd;
-        border: 1px solid rgba(139, 92, 246, 0.4);
     }
 
     /* صف المخالفة مع شريط النسبة */
@@ -543,7 +521,7 @@ function renderBuildingPage(b) {
             ? `<div class="site-photo"><img src="${escapeHtml(v.image)}" alt="صورة الموقع الإنشائي"></div>`
             : `<div class="site-photo"><div class="photo-placeholder"><i class="fas fa-image"></i>لم تُرفع صورة لهذا التاريخ بعد</div></div>`;
 
-        // نتائج تحليل الذكاء الاصطناعي
+        // نتائج تحليل الذكاء الاصطناعي — تظهر أسفل الصورة مباشرة
         const violationsHtml = (v.violations || []).map(vi => {
             const cls = riskClass(vi.probability);
             return `
@@ -569,11 +547,6 @@ function renderBuildingPage(b) {
                 </div>
                 ${imageHtml}
                 <div class="ai-section">
-                    <div class="ai-header">
-                        <i class="fas fa-brain"></i>
-                        تحليل الذكاء الاصطناعي — احتمالية المخالفات البلدية
-                        <span class="ai-tag">${(v.violations || []).length} نتيجة</span>
-                    </div>
                     ${violationsHtml}
                 </div>
             </div>
